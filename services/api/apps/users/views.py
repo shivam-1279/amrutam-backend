@@ -1,0 +1,16 @@
+from rest_framework import generics, permissions
+from .serializers import RegisterSerializer, UserSerializer
+from .models import User
+from rest_framework.response import Response
+from rest_framework.authtoken.models import Token
+
+class RegisterView(generics.CreateAPIView):
+    queryset = User.objects.all()
+    serializer_class = RegisterSerializer
+    permission_classes = [permissions.AllowAny]
+
+class MeView(generics.RetrieveAPIView):
+    serializer_class = UserSerializer
+
+    def get_object(self):
+        return self.request.user
